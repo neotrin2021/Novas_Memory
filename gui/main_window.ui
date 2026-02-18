@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>NovaMemoryWindow</class>
+ <widget class="QMainWindow" name="NovaMemoryWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Nova Memory System</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Nova Memory System - Matrix Theme Stylesheet */
+
+/* Main Window */
+QMainWindow {
+    background-color: #000000;
+}
+
+/* All Widgets Base */
+QWidget {
+    background-color: #000000;
+    color: #00FF41;
+    font-family: 'Courier New';
+}
+
+/* List Widget (Database List) */
+QListWidget {
+    background-color: #000000;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 11pt;
+}
+
+QListWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #003B00;
+}
+
+QListWidget::item:hover {
+    background-color: #003B00;
+    color: #00FF41;
+}
+
+QListWidget::item:selected {
+    background-color: #008F11;
+    color: #000000;
+    font-weight: bold;
+}
+
+/* Labels */
+QLabel {
+    color: #00FF41;
+    font-size: 12pt;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+/* Buttons */
+QPushButton {
+    background-color: #003B00;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #008F11;
+    color: #000000;
+}
+
+QPushButton:pressed {
+    background-color: #00FF41;
+    color: #000000;
+}
+
+QPushButton:disabled {
+    background-color: #001a00;
+    color: #004d00;
+    border: 2px solid #003300;
+}
+
+/* Splitter Handle */
+QSplitter::handle {
+    background-color: #008F11;
+}
+
+/* GroupBox */
+QGroupBox {
+    border: 2px solid #008F11;
+    border-radius: 5px;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #000000;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 3px;
+    color: #00FF41;
+}
+
+/* ComboBox (Dropdown) */
+QComboBox {
+    background-color: #000000;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 11pt;
+}
+
+QComboBox:hover {
+    background-color: #003B00;
+}
+
+QComboBox::drop-down {
+    border: none;
+    background-color: #003B00;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #00FF41;
+    margin-right: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #000000;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    selection-background-color: #008F11;
+    selection-color: #000000;
+}
+
+/* LineEdit (Text Input) */
+QLineEdit {
+    background-color: #000000;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 11pt;
+}
+
+QLineEdit:focus {
+    border: 2px solid #00FF41;
+}
+
+QLineEdit::placeholder {
+    color: #004d00;
+}
+
+/* ScrollBar - Vertical */
+QScrollBar:vertical {
+    background-color: #000000;
+    width: 12px;
+    border: 1px solid #008F11;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #008F11;
+    min-height: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #00FF41;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* ScrollBar - Horizontal */
+QScrollBar:horizontal {
+    background-color: #000000;
+    height: 12px;
+    border: 1px solid #008F11;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #008F11;
+    min-width: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #00FF41;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+/* MessageBox */
+QMessageBox {
+    background-color: #000000;
+    color: #00FF41;
+}
+
+QMessageBox QPushButton {
+    min-width: 80px;
+}
+
+/* Dialog */
+QDialog {
+    background-color: #000000;
+    color: #00FF41;
+}
+
+/* SpinBox */
+QSpinBox {
+    background-color: #000000;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 11pt;
+}
+
+QSpinBox::up-button,
+QSpinBox::down-button {
+    background-color: #003B00;
+    border: 1px solid #008F11;
+    width: 16px;
+}
+
+QSpinBox::up-button:hover,
+QSpinBox::down-button:hover {
+    background-color: #008F11;
+}
+
+QSpinBox::up-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 4px solid #00FF41;
+}
+
+QSpinBox::down-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #00FF41;
+}
+
+/* CheckBox */
+QCheckBox {
+    color: #00FF41;
+    spacing: 5px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #008F11;
+    border-radius: 3px;
+    background-color: #000000;
+}
+
+QCheckBox::indicator:hover {
+    border: 2px solid #00FF41;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #008F11;
+    border: 2px solid #00FF41;
+}
+
+QCheckBox::indicator:checked:hover {
+    background-color: #00FF41;
+}
+
+/* RadioButton */
+QRadioButton {
+    color: #00FF41;
+    spacing: 5px;
+}
+
+QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #008F11;
+    border-radius: 9px;
+    background-color: #000000;
+}
+
+QRadioButton::indicator:hover {
+    border: 2px solid #00FF41;
+}
+
+QRadioButton::indicator:checked {
+    background-color: #008F11;
+    border: 2px solid #00FF41;
+}
+
+QRadioButton::indicator:checked:hover {
+    background-color: #00FF41;
+}
+
+/* ToolTip */
+QToolTip {
+    background-color: #003B00;
+    color: #00FF41;
+    border: 2px solid #008F11;
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 10pt;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QPushButton" name="btn_refresh">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>520</y>
+      <width>241</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// REFRESH</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_delete_table">
+    <property name="geometry">
+     <rect>
+      <x>9</x>
+      <y>420</y>
+      <width>241</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// DELETE TABLE</string>
+    </property>
+   </widget>
+   <widget class="QListWidget" name="db_list_widget">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>43</y>
+      <width>246</width>
+      <height>281</height>
+     </rect>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>400</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblDatabasesTitle">
+    <property name="geometry">
+     <rect>
+      <x>11</x>
+      <y>11</y>
+      <width>132</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Courier New</family>
+      <pointsize>12</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>// DATABASES</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_add_table">
+    <property name="geometry">
+     <rect>
+      <x>9</x>
+      <y>375</y>
+      <width>241</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// ADD TABLE</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_create_db">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>330</y>
+      <width>241</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// CREATE NEW DATABASE</string>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="transfer_group">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>34</y>
+      <width>371</width>
+      <height>290</height>
+     </rect>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>300</height>
+     </size>
+    </property>
+    <property name="title">
+     <string/>
+    </property>
+    <widget class="QLabel" name="lblOriginalDatabase">
+     <property name="geometry">
+      <rect>
+       <x>90</x>
+       <y>20</y>
+       <width>191</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Original Database:</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="orig_db_assign_btn">
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>40</y>
+       <width>231</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>// Assign</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="orig_db_name_label">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>16</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lblDestinationDatabase">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>220</y>
+       <width>221</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Destination Database:</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="dest_db_assign_btn">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>240</y>
+       <width>231</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>// Assign</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="dest_db_name_label">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>16</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>false</bool>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="table_select_label">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>100</y>
+       <width>131</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>Select Table:</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="start_id_label">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>140</y>
+       <width>91</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>Start ID:</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="end_id_label">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>180</y>
+       <width>71</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>End ID:</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="end_id_input">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>150</x>
+       <y>170</y>
+       <width>171</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+     <property name="placeholderText">
+      <string>Enter ending ID</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="start_id_input">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>150</x>
+       <y>130</y>
+       <width>171</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+     <property name="placeholderText">
+      <string>Enter starting ID</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="table_combo">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>150</x>
+       <y>90</y>
+       <width>171</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="visible">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="lblDataTransferTitle">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>10</y>
+      <width>176</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Courier New</family>
+      <pointsize>12</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>// DATA TRANSFER</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="merge_btn">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>330</x>
+      <y>330</y>
+      <width>231</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// MERGE</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="reset_btn">
+    <property name="geometry">
+     <rect>
+      <x>330</x>
+      <y>375</y>
+      <width>231</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Courier New</family>
+      <pointsize>11</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>// RESET</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnGodMode">
+    <property name="geometry">
+     <rect>
+      <x>380</x>
+      <y>520</y>
+      <width>151</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>⚡ GOD MODE</string>
+    </property>
+   </widget>
+   <widget class="QTextEdit" name="txt_server_log">
+    <property name="geometry">
+     <rect>
+      <x>660</x>
+      <y>40</y>
+      <width>491</width>
+      <height>431</height>
+     </rect>
+    </property>
+    <property name="placeholderText">
+     <string>Server activity log...</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_start_server">
+    <property name="geometry">
+     <rect>
+      <x>660</x>
+      <y>530</y>
+      <width>231</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// START SERVER</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_stop_server">
+    <property name="geometry">
+     <rect>
+      <x>920</x>
+      <y>530</y>
+      <width>231</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>// STOP SERVER</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lbl_server_status">
+    <property name="geometry">
+     <rect>
+      <x>820</x>
+      <y>480</y>
+      <width>161</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Server: STOPPED</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
